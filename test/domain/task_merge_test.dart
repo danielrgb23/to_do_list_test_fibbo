@@ -7,10 +7,7 @@ import '../support/fakes.dart';
 void main() {
   final legacy = Task.unknownUpdate;
 
-  MergePlan plan({
-    List<Task> local = const [],
-    List<Task> remote = const [],
-  }) {
+  MergePlan plan({List<Task> local = const [], List<Task> remote = const []}) {
     return planMerge(
       local: local,
       remote: remote,

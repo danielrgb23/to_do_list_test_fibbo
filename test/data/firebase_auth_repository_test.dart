@@ -53,14 +53,13 @@ void main() {
   ]) {
     test('traduz o erro de login "$code"', () {
       final auth = MockFirebaseAuth(mockUser: ana);
-      whenCalling(
-        Invocation.method(#signInWithEmailAndPassword, null),
-      ).on(auth).thenThrow(FirebaseAuthException(code: code));
+      whenCalling(Invocation.method(#signInWithEmailAndPassword, null))
+          .on(auth)
+          .thenThrow(FirebaseAuthException(code: code));
 
       expect(
-        FirebaseAuthRepository(
-          auth,
-        ).signIn(email: 'ana@example.com', password: 'x'),
+        FirebaseAuthRepository(auth)
+            .signIn(email: 'ana@example.com', password: 'x'),
         failsWith(failure),
       );
     });

@@ -74,8 +74,7 @@ final List<(RegExp, _Resolver)> _rules = [
     (match, today) {
       // "por 3 dias" é duração, não prazo.
       if (!_deadline.hasMatch(match[0]!)) return null;
-      final amount =
-          _numbers[match[1]!.toLowerCase()] ?? int.parse(match[1]!);
+      final amount = _numbers[match[1]!.toLowerCase()] ?? int.parse(match[1]!);
       final isWeek = match[2]!.toLowerCase() == 'semana';
       return addDays(today, isWeek ? amount * 7 : amount);
     },

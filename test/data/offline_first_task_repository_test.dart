@@ -110,20 +110,23 @@ void main() {
     });
   });
 
-  test('falha de rede mantém tudo pendente e a próxima tentativa envia', () async {
-    final repository = repositoryOn(newDevice(), remote: cloud);
-    await repository.createAll(const [TaskDraft(title: 'Sem rede')]);
+  test(
+    'falha de rede mantém tudo pendente e a próxima tentativa envia',
+    () async {
+      final repository = repositoryOn(newDevice(), remote: cloud);
+      await repository.createAll(const [TaskDraft(title: 'Sem rede')]);
 
-    cloud.failure = const SyncException(SyncFailure.offline);
-    await expectLater(repository.sync(), throwsA(isA<SyncException>()));
-    expect(await repository.countPending(), 1);
-    expect(await titles(repository), ['Sem rede']);
+      cloud.failure = const SyncException(SyncFailure.offline);
+      await expectLater(repository.sync(), throwsA(isA<SyncException>()));
+      expect(await repository.countPending(), 1);
+      expect(await titles(repository), ['Sem rede']);
 
-    cloud.failure = null;
-    await repository.sync();
-    expect(await repository.countPending(), 0);
-    expect(cloud.documents, hasLength(1));
-  });
+      cloud.failure = null;
+      await repository.sync();
+      expect(await repository.countPending(), 0);
+      expect(cloud.documents, hasLength(1));
+    },
+  );
 
   test('falha no segundo lote não reenvia o primeiro', () async {
     final repository = repositoryOn(newDevice(), remote: cloud);
@@ -244,10 +247,7 @@ class _FakeCloud implements TaskRemoteStore {
   Future<RemoteTasks> fetchAll() async {
     if (failure case final failure?) throw failure;
     fetches++;
-    return RemoteTasks(
-      documents.values.toList(),
-      unreadableIds: unreadableIds,
-    );
+    return RemoteTasks(documents.values.toList(), unreadableIds: unreadableIds);
   }
 
   @override

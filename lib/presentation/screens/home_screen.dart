@@ -104,9 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
 void _open(BuildContext context, Widget screen) {
   unawaited(
-    Navigator.of(
-      context,
-    ).push(MaterialPageRoute<void>(builder: (_) => screen)),
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => screen)),
   );
 }
 
@@ -341,9 +339,8 @@ class _GroupTitle extends StatelessWidget {
         header: true,
         child: Text(
           'Prioridade ${priority.label.toLowerCase()}',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            color: priorityColor(context, priority),
-          ),
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(color: priorityColor(context, priority)),
         ),
       ),
     );

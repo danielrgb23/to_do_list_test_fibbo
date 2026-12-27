@@ -39,10 +39,10 @@ void main() {
       await provider.addAll(const [TaskDraft(title: 'Nova')]);
 
       expect(guest.stored, hasLength(3));
-      expect(
-        provider.pendingTasks.map((task) => task.title),
-        ['Pendente', 'Nova'],
-      );
+      expect(provider.pendingTasks.map((task) => task.title), [
+        'Pendente',
+        'Nova',
+      ]);
     });
 
     test('Deve atualizar uma tarefa existente', () async {

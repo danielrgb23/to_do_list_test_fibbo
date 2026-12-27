@@ -11,7 +11,10 @@ void main() {
 
   setUp(() {
     ai = FakeAiAssistant(
-      drafts: const [TaskDraft(title: 'Um'), TaskDraft(title: 'Dois')],
+      drafts: const [
+        TaskDraft(title: 'Um'),
+        TaskDraft(title: 'Dois'),
+      ],
     );
     provider = CaptureProvider(ai);
     addTearDown(provider.dispose);
@@ -37,18 +40,21 @@ void main() {
     expect(provider.confirmedDrafts, isNull);
   });
 
-  test('uma falha limpa a sugestão anterior e permite tentar de novo', () async {
-    await provider.capture('texto');
-    ai.failure = AiFailure.network;
-    await provider.capture('texto');
+  test(
+    'uma falha limpa a sugestão anterior e permite tentar de novo',
+    () async {
+      await provider.capture('texto');
+      ai.failure = AiFailure.network;
+      await provider.capture('texto');
 
-    expect(provider.status, CaptureStatus.failed);
-    expect(provider.failure, AiFailure.network);
-    expect(provider.confirmedDrafts, isNull);
+      expect(provider.status, CaptureStatus.failed);
+      expect(provider.failure, AiFailure.network);
+      expect(provider.confirmedDrafts, isNull);
 
-    ai.failure = null;
-    await provider.capture('texto');
-    expect(provider.status, CaptureStatus.review);
-    expect(provider.failure, isNull);
-  });
+      ai.failure = null;
+      await provider.capture('texto');
+      expect(provider.status, CaptureStatus.review);
+      expect(provider.failure, isNull);
+    },
+  );
 }

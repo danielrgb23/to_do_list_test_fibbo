@@ -8,9 +8,9 @@ import 'package:to_do_list/domain/task.dart';
 import '../../support/fakes.dart';
 
 void main() {
-  Future<List<TaskDraft>> captureFrom(String? response) => GeminiAiAssistant(
-    (_) async => response,
-  ).captureTasks('texto', today: wednesday);
+  Future<List<TaskDraft>> captureFrom(String? response) =>
+      GeminiAiAssistant((_) async => response)
+          .captureTasks('texto', today: wednesday);
 
   Matcher failsWith(AiFailure failure) =>
       throwsA(isA<AiException>().having((e) => e.failure, 'failure', failure));

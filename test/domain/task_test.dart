@@ -27,10 +27,7 @@ void main() {
     });
 
     test('Deve criar uma cópia de uma Task com alguns valores alterados', () {
-      final updated = sample.copyWith(
-        title: 'Pagar a água',
-        isCompleted: true,
-      );
+      final updated = sample.copyWith(title: 'Pagar a água', isCompleted: true);
 
       expect(updated.title, 'Pagar a água');
       expect(updated.isCompleted, isTrue);

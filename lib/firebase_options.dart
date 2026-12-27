@@ -65,5 +65,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'to-do-list-2ddf8.firebasestorage.app',
     iosBundleId: 'com.example.toDoList',
   );
-
 }

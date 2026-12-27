@@ -31,7 +31,7 @@ Future<JsonGenerator> createFirebaseJsonGenerator({
     ),
   );
 
-  return (prompt) async {
+  return (String prompt) async {
     try {
       final response = await generativeModel.generateContent([
         Content.text(prompt),

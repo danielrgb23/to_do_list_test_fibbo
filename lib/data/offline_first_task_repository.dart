@@ -102,7 +102,11 @@ class OfflineFirstTaskRepository implements TaskRepository {
           .where((task) => !cloud.unreadableIds.contains(task.id))
           .toList();
       var sent = 0;
-      for (var start = 0; start < pending.length; start += remote.maxBatchSize) {
+      for (
+        var start = 0;
+        start < pending.length;
+        start += remote.maxBatchSize
+      ) {
         final end = start + remote.maxBatchSize;
         final chunk = pending.sublist(
           start,

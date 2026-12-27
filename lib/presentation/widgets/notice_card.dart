@@ -37,11 +37,7 @@ class NoticeCard extends StatelessWidget {
               ],
             ),
             if (actions.isNotEmpty)
-              Wrap(
-                alignment: WrapAlignment.end,
-                spacing: 8,
-                children: actions,
-              ),
+              Wrap(alignment: WrapAlignment.end, spacing: 8, children: actions),
           ],
         ),
       ),

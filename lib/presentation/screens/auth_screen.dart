@@ -221,9 +221,8 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   static String? _validateEmail(String? value) {
-    final isValid = RegExp(
-      r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
-    ).hasMatch((value ?? '').trim());
+    final isValid = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$')
+        .hasMatch((value ?? '').trim());
     return isValid ? null : 'Informe um e-mail válido';
   }
 

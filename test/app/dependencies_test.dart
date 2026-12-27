@@ -28,20 +28,23 @@ void main() {
   });
 
   for (final provider in ['gemini', 'outro']) {
-    test('AI_PROVIDER=$provider sem configuração não vira demonstração', () async {
-      final ai = (await createWithoutFirebase(aiProvider: provider)).ai;
+    test(
+      'AI_PROVIDER=$provider sem configuração não vira demonstração',
+      () async {
+        final ai = (await createWithoutFirebase(aiProvider: provider)).ai;
 
-      expect(ai.mode, AiMode.gemini);
-      expect(
-        ai.captureTasks('texto', today: wednesday),
-        throwsA(
-          isA<AiException>().having(
-            (e) => e.failure,
-            'failure',
-            AiFailure.notConfigured,
+        expect(ai.mode, AiMode.gemini);
+        expect(
+          ai.captureTasks('texto', today: wednesday),
+          throwsA(
+            isA<AiException>().having(
+              (e) => e.failure,
+              'failure',
+              AiFailure.notConfigured,
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }

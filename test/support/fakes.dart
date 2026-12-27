@@ -96,7 +96,8 @@ class FakeTaskRepository implements TaskRepository {
   Future<void> update(Task task) async => _write(task);
 
   @override
-  Future<void> delete(Task task) async => _write(task.copyWith(isDeleted: true));
+  Future<void> delete(Task task) async =>
+      _write(task.copyWith(isDeleted: true));
 
   @override
   Future<void> adopt(List<Task> tasks) async => tasks.forEach(_write);
