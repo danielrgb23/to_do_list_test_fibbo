@@ -26,8 +26,6 @@ jobs:
           cache: true
       - run: flutter --version
       - run: flutter pub get
-      - name: TEMP lockfile
-        run: cat pubspec.lock
       - name: Format
         run: |
           dart format .
@@ -38,6 +36,11 @@ jobs:
       - name: Test
         if: always()
         run: flutter test
+      - name: TEMP screenshots
+        if: always()
+        run: |
+          flutter test --update-goldens tool/screenshots
+          for f in docs/images/*.png; do echo "BEGIN $f"; base64 -w 0 "$f"; echo; echo "END"; done
 
   android:
     name: Android (APK debug)
@@ -70,7 +73,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - uses: actions/setup-node@v5
         with:
           node-version: 22
