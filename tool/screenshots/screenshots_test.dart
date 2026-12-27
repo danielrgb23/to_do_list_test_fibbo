@@ -6,6 +6,7 @@
 // quebraria a verificação sem que houvesse um defeito.
 import 'dart:io';
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,7 +22,8 @@ void main() {
   final today = dateOnly(DateTime.now());
 
   setUpAll(() async {
-    final fonts = '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/'
+    final fonts =
+        '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/'
         'material_fonts';
     Future<void> load(String family, List<String> files) async {
       final loader = FontLoader(family);
@@ -51,6 +53,8 @@ void main() {
       ..physicalSize = const Size(780, 1560)
       ..devicePixelRatio = 2;
     tester.platformDispatcher.platformBrightnessTestValue = brightness;
+    // Em teste, o Flutter troca as sombras por um contorno preto.
+    debugDisableShadows = false;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await tester.pumpWidget(
@@ -67,10 +71,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> save(String name) => expectLater(
-    find.byType(TodoApp),
-    matchesGoldenFile('../../docs/images/$name.png'),
-  );
+  Future<void> save(String name) async {
+    await expectLater(
+      find.byType(TodoApp),
+      matchesGoldenFile('../../docs/images/$name.png'),
+    );
+    debugDisableShadows = true;
+  }
 
   final examples = [
     task(
