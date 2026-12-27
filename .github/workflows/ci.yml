@@ -36,11 +36,6 @@ jobs:
       - name: Test
         if: always()
         run: flutter test
-      - name: TEMP screenshots
-        if: always()
-        run: |
-          flutter test --update-goldens tool/screenshots
-          for f in docs/images/*.png; do echo "BEGIN $f"; base64 -w 0 "$f"; echo; echo "END"; done
 
   android:
     name: Android (APK debug)
